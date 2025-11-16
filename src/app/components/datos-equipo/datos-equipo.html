@@ -1,0 +1,75 @@
+<div class="container">
+  @if (dataequipo) {
+  <div class="team-layout">
+    <!-- SECCIÓN IZQUIERDA: EQUIPO -->
+    <div class="team-section">
+      <div class="team-card">
+        <!-- Banner del equipo -->
+        <div class="team-banner">
+          <img
+            src="{{ dataequipo.equipo.imagen }}"
+            alt="{{ dataequipo.equipo.nombre }}"
+            class="banner-bg"
+          />
+          <div class="banner-overlay"></div>
+          <div class="team-logo-container">
+            <img src="{{ dataequipo.equipo.imagen }}" alt="Escudo" class="team-logo" />
+          </div>
+        </div>
+
+        <!-- Info del equipo -->
+        <div class="team-info">
+          <h1 class="team-name">{{ dataequipo.equipo.nombre }}</h1>
+          <div class="champions-badge">
+            <span class="trophy-icon">🏆</span>
+            <span>{{ dataequipo.equipo.champions }} Champions</span>
+          </div>
+        </div>
+
+        <!-- Descripción -->
+        <div class="team-description">
+          <p>{{ dataequipo.equipo.descripcion }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN DERECHA: JUGADORES -->
+    <div class="players-section">
+      <div class="players-header">
+        <span class="user-icon">👥</span>
+        <h2>Plantilla</h2>
+      </div>
+
+      <div class="players-grid">
+        @for (player of dataequipo.jugadores; track player) {
+        <div class="player-card">
+          <div class="player-image-container">
+            <img [src]="player.imagen" [alt]="player.nombre" />
+            <span class="position-badge" style="color: black; background-color: gold">
+              {{ player.posicion }}
+            </span>
+          </div>
+          <div class="player-info">
+            <h3>{{ player.nombre }}</h3>
+            <div class="player-details">
+              <div class="detail-row">
+                <span class="icon">📅</span>
+                <span class="label">Nacimiento:</span>
+                <span class="value">{{ player.fechaNacimiento }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="icon">📍</span>
+                <span class="label">País:</span>
+                <span class="value">{{ player.pais }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  }@else{
+  <img src="./../../../assets/images/keepcalm.jpg" alt="Keep calm" class="loading-image" />
+  }
+</div>
